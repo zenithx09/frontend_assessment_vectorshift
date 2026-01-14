@@ -1,0 +1,101 @@
+/* Canvas.css - ReactFlow canvas styles */
+
+.pipeline-canvas {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    background: var(--bg-dark);
+}
+
+.react-flow__background {
+    background: var(--bg-dark) !important;
+}
+
+.react-flow__background pattern circle {
+    fill: rgba(148, 163, 184, 0.15) !important;
+}
+
+/* Edge styles */
+.react-flow__edge-path {
+    stroke: var(--accent-indigo) !important;
+    stroke-width: 2px !important;
+}
+
+.react-flow__edge.animated path {
+    stroke-dasharray: 5;
+    animation: flowAnimation 0.5s linear infinite;
+}
+
+@keyframes flowAnimation {
+    from {
+        stroke-dashoffset: 10;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Connection line */
+.react-flow__connection-line {
+    stroke: var(--accent-indigo) !important;
+    stroke-width: 2px !important;
+    stroke-dasharray: 5, 5;
+}
+
+/* Controls */
+.react-flow__controls {
+    background: var(--bg-medium) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    overflow: hidden;
+}
+
+.react-flow__controls-button {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.react-flow__controls-button:hover {
+    background: var(--bg-surface) !important;
+}
+
+.react-flow__controls-button:last-child {
+    border-bottom: none !important;
+}
+
+.react-flow__controls-button svg {
+    fill: var(--text-secondary) !important;
+    max-width: 14px !important;
+    max-height: 14px !important;
+}
+
+.react-flow__controls-button:hover svg {
+    fill: var(--text-primary) !important;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+    background: var(--bg-medium) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: var(--shadow-lg) !important;
+    overflow: hidden;
+}
+
+.react-flow__minimap-mask {
+    fill: rgba(15, 23, 42, 0.8) !important;
+}
+
+.react-flow__minimap-node {
+    fill: var(--accent-indigo) !important;
+    stroke: none !important;
+}

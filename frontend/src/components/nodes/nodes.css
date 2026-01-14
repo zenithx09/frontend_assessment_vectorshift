@@ -1,0 +1,379 @@
+/* nodes.css - Comprehensive styling for node components */
+
+/* ============================================
+   Base Node Styles
+   ============================================ */
+
+.base-node {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid var(--accent-color-light);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.base-node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-color);
+}
+
+.base-node:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   Node Header
+   ============================================ */
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.node-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.node-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f1f5f9;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   Node Body
+   ============================================ */
+
+.node-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.node-description {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.4;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+/* ============================================
+   Node Fields - Common
+   ============================================ */
+
+.node-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ============================================
+   Text Field
+   ============================================ */
+
+.field-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field-input::placeholder {
+  color: #64748b;
+}
+
+.field-input:hover {
+  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.field-input:focus {
+  border-color: var(--accent-color);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px var(--accent-color-light);
+}
+
+/* ============================================
+   Select Field
+   ============================================ */
+
+.field-select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  box-sizing: border-box;
+}
+
+.field-select:hover {
+  border-color: rgba(148, 163, 184, 0.4);
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+.field-select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-color-light);
+}
+
+.field-select option {
+  background: #1e293b;
+  color: #f1f5f9;
+  padding: 8px;
+}
+
+/* ============================================
+   Textarea Field
+   ============================================ */
+
+.field-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.field-textarea::placeholder {
+  color: #64748b;
+}
+
+.field-textarea:hover {
+  border-color: rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.field-textarea:focus {
+  border-color: var(--accent-color);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px var(--accent-color-light);
+}
+
+/* ============================================
+   Slider Field
+   ============================================ */
+
+.slider-field .field-label {
+  margin-bottom: 4px;
+}
+
+.slider-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-color, #6366f1);
+  background: rgba(99, 102, 241, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-slider {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.field-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.field-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.field-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.field-slider:hover {
+  background: rgba(148, 163, 184, 0.3);
+}
+
+/* ============================================
+   Node Handles
+   ============================================ */
+
+.node-handle {
+  width: 12px !important;
+  height: 12px !important;
+  background: #334155 !important;
+  border: 2px solid var(--accent-color) !important;
+  border-radius: 50% !important;
+  transition: all 0.2s ease !important;
+}
+
+.node-handle:hover {
+  transform: scale(1.3);
+  background: var(--accent-color) !important;
+}
+
+.source-handle {
+  right: -6px !important;
+}
+
+.target-handle {
+  left: -6px !important;
+}
+
+/* ============================================
+   Text Node Specific Styles
+   ============================================ */
+
+.text-node {
+  transition: width 0.2s ease, min-width 0.2s ease;
+}
+
+.text-node-textarea {
+  resize: none;
+  overflow: hidden;
+  min-height: 80px;
+  line-height: 1.5;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+.variable-count {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-color);
+  background: var(--accent-color-light);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.field-hint {
+  font-size: 9px;
+  font-weight: 400;
+  color: #64748b;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.variable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.2);
+}
+
+.variable-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Fira Code', monospace;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.variable-badge::before {
+  content: '⟵';
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.variable-handle {
+  background: #1e293b !important;
+  border-color: #f59e0b !important;
+}
+
+.variable-handle:hover {
+  background: #f59e0b !important;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+
+@media (max-width: 768px) {
+  .base-node {
+    min-width: 240px !important;
+  }
+
+  .node-body {
+    padding: 12px 14px;
+  }
+
+  .field-input,
+  .field-select,
+  .field-textarea {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
